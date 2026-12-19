@@ -86,6 +86,14 @@ public abstract class Bitrix24ClientBase : IBitrix24Client, IDisposable
             : HttpRetryPolicies.TransientRetryAsyncPolicy();
     }
 
+    /// <summary> HTTP request timeout </summary>
+    [PublicAPI]
+    public TimeSpan HttpRequestTimeout
+    {
+        get => _client.Timeout;
+        set => _client.Timeout = value;
+    }
+
     string IBitrix24Client.Portal => Portal;
 
     Task<JToken> IBitrix24Client.GetAsync(string method, CancellationToken cancellation)

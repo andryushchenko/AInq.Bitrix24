@@ -8,9 +8,9 @@
 
     <ItemGroup>
         <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
-        <PackageVersion Include="AInq.Background" Version="5.10.8" />
-        <PackageVersion Include="AInq.Helpers.Polly" Version="3.0.5" />
-        <PackageVersion Include="AInq.Optional" Version="4.3.0" />
+        <PackageVersion Include="AInq.Background" Version="6.0.0" />
+        <PackageVersion Include="AInq.Helpers.Polly" Version="3.1.0" />
+        <PackageVersion Include="AInq.Optional" Version="5.0.0" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(TargetFramework)'=='netstandard2.0'">

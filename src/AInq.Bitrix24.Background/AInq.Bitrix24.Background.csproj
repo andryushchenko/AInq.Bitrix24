@@ -1,6 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
+        <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
+    </PropertyGroup>
+    
+    <PropertyGroup>
         <PackageTags>Bitrix24;Background;AInq</PackageTags>
         <Description>Bitrix24 client integration with AInq.Background</Description>
     </PropertyGroup>

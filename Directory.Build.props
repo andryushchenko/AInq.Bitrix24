@@ -1,23 +1,29 @@
 ﻿<Project>
 
-    <Sdk Name="DotNet.ReproducibleBuilds.Isolated" Version="2.0.2" />
+    <Sdk Name="DotNet.ReproducibleBuilds.Isolated" Version="2.0.5" />
 
     <PropertyGroup>
-        <TargetFrameworks>netstandard2.0;net8.0;net10.0</TargetFrameworks>
-        <Product>AInq.Bitrix24</Product>
+        <TargetFrameworks>netstandard2.0;net8.0;net10.0;net11.0</TargetFrameworks>
         <RootNamespace>AInq.Bitrix24</RootNamespace>
-        <Authors>Anton Andryushchenko</Authors>
-        <RepositoryUrl>https://github.com/andryushchenko/AInq.Bitrix24</RepositoryUrl>
-        <Copyright>Copyright (c) Anton Andryushchenko</Copyright>
-        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-        <PackageProjectUrl>https://github.com/andryushchenko/AInq.Bitrix24</PackageProjectUrl>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
+        <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net7.0'))">true</IsAotCompatible>
+        <Features Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">runtime-async=on</Features>
         <ImplicitUsings>enable</ImplicitUsings>
         <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <DisableImplicitNuGetFallbackFolder>true</DisableImplicitNuGetFallbackFolder>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Product>AInq.Bitrix24</Product>
+        <Authors>Anton Andryushchenko</Authors>
+        <RepositoryUrl>https://github.com/andryushchenko/AInq.Bitrix24</RepositoryUrl>
+        <Copyright>Copyright (c) Anton Andryushchenko</Copyright>
+        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+        <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+        <PackageProjectUrl>https://github.com/andryushchenko/AInq.Bitrix24</PackageProjectUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageIcon>AInq.png</PackageIcon>
     </PropertyGroup>
